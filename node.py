@@ -43,7 +43,7 @@ class BLUEAI_OpenAI_Node():
             },
             "optional": {
                 "ref_image": ("IMAGE",),
-                "ref_video": {"VIDEO"}
+                "ref_video": ("VIDEO",),
             }
         }
 
@@ -55,6 +55,7 @@ class BLUEAI_OpenAI_Node():
     def blueai_run_llmapi(self, api_baseurl, api_key, model, role, prompt, temperature, ref_image=None, ref_video=None):
         print("start run llm api[blueai]")
         client = OpenAI(api_key=api_key, base_url=api_baseurl)
+
         if ref_image is None:
             messages = [
                 {'role': 'system', 'content': f'{role}'},
